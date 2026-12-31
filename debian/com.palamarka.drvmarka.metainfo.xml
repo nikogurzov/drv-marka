@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.palamarka.drvmarka</id>
+  <name>Модерна Драйвери</name>
+  <name xml:lang="en">Moderna Drivers</name>
+  <summary>Проверка, търсене и инсталиране на драйвери</summary>
+  <summary xml:lang="en">Check, find and install drivers on Debian</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>Открива графичната карта и хардуера, предлага подходящи драйвери за Debian и ги инсталира. Препоръчано от Moderna OS.</p>
+  </description>
+  <launchable type="desktop-id">com.palamarka.drvmarka.desktop</launchable>
+  <provides><id>com.palamarka.drvmarka.desktop</id></provides>
+  <categories><category>System</category><category>Settings</category><category>HardwareSettings</category></categories>
+  <pkgname>drv-marka</pkgname>
+  <url type="homepage">https://palamarka.com</url>
+  <developer_name>Moderna OS</developer_name>
+</component>
