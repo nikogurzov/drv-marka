@@ -12,7 +12,7 @@ import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from ezik import _
 
-VERSION = "0.6.0"
+VERSION = "0.6.2"
 
 ENV = dict(os.environ, LC_ALL="C", PATH=os.environ.get("PATH", "") + ":/usr/sbin:/sbin")
 
@@ -279,9 +279,16 @@ def parse_nvidia_detect(text):
 
 def gpu_findings(devices, smi_version, loaded, detect=None):
     """detect: изходът на nvidia-detect (None = инструментът липсва)."""
+    gpus = [d for d in devices if d.bus == "PCI" and re.search(r"vga|3d|display", d.kind, re.I)]
     out = []
-    for d in devices:
-        if d.bus != "PCI" or not re.search(r"vga|3d|display", d.kind, re.I) or "nvidia" not in d.name.lower():
+    if len(gpus) > 1:
+        imena = ", ".join(d.name for d in gpus)
+        out.append(Finding(INFO, _("Хибридна графика (две карти)"),
+                           _(f"Тази машина има две видеокарти: {imena}. Обикновено едната върши повечето работа, "
+                             "а другата се включва само при нужда (игри, рендер). Ако екранът мига, не превключва "
+                             "или външен монитор не работи, причината често е коя карта управлява изхода точно сега.")))
+    for d in gpus:
+        if "nvidia" not in d.name.lower():
             continue
         if d.driver == "nvidia":
             v = _(f", версия {smi_version}") if smi_version else ""

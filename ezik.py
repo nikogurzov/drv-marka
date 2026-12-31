@@ -62,6 +62,9 @@ EN = {
     "Вече си в групата adm, но това важи след излизане и влизане отново в системата. Дотогава не виждам липсващия фърмуер.":
         "You are already in the adm group, but it takes effect after logging out and in again. Until then I can't see missing firmware.",
     "Видеокарта NVIDIA": "NVIDIA graphics card",
+    "Хибридна графика (две карти)": "Hybrid graphics (two cards)",
+    "Тази машина има две видеокарти: {}. Обикновено едната върши повечето работа, а другата се включва само при нужда (игри, рендер). Ако екранът мига, не превключва или външен монитор не работи, причината често е коя карта управлява изхода точно сега.":
+        "This computer has two graphics cards: {}. Usually one does most of the work and the other turns on only when needed (games, rendering). If the screen flickers, doesn't switch, or an external monitor doesn't work, the cause is often which card is driving the output right now.",
     "== Включвам в изворите: ": "== Enabling in the sources: ",
     "Включва non-free-firmware в изворите на Debian": "Enables non-free-firmware in Debian's sources",
     ". ВНИМАНИЕ: ще махне {}": ". WARNING: will remove {}",

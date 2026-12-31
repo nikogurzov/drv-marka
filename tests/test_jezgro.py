@@ -89,6 +89,19 @@ class T(unittest.TestCase):
         self.assertEqual(j.WARN, j.gpu_findings(d, "", set())[0].level)
         self.assertEqual([], j.gpu_findings([j.Device("PCI", "VGA", "AMD Radeon", "amdgpu")], "", set()))
 
+    def test_gpu_hybrid(self):
+        d = [j.Device("PCI", "VGA compatible controller", "Intel UHD", "i915"),
+             j.Device("PCI", "3D controller", "NVIDIA GTX", "nvidia")]
+        out = j.gpu_findings(d, "550.1", set())
+        self.assertEqual(2, len(out))
+        self.assertIn("Хибридна", out[0].title)
+        self.assertIn("Intel UHD", out[0].detail)
+        self.assertIn("NVIDIA GTX", out[0].detail)
+        self.assertEqual(j.OK, out[1].level)
+        # две некартови PCI устройства не броят като хибрид
+        self.assertEqual([], j.gpu_findings(
+            [j.Device("PCI", "VGA", "AMD Radeon", "amdgpu"), j.Device("PCI", "Network", "Wi-Fi", "iwlwifi")], "", set()))
+
     def test_verdict(self):
         r = j.Report()
         self.assertEqual(j.OK, j.verdict(r)[0])
