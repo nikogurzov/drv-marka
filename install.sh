@@ -35,10 +35,10 @@ if [ -n "$NEED" ]; then
 fi
 
 mkdir -p "$DEST"
-cp "$SRC"/drv-marka.py "$SRC"/jezgro.py "$SRC"/izvori.py "$SRC"/popravi.py "$DEST"/
+cp "$SRC"/drv-marka.py "$SRC"/jezgro.py "$SRC"/izvori.py "$SRC"/popravi.py "$SRC"/ezik.py "$DEST"/
 chown -R root:root "$DEST"
 chmod 755 "$DEST" "$DEST"/drv-marka.py "$DEST"/popravi.py
-chmod 644 "$DEST"/jezgro.py "$DEST"/izvori.py
+chmod 644 "$DEST"/jezgro.py "$DEST"/izvori.py "$DEST"/ezik.py
 ln -sf "$DEST/drv-marka.py" "$BIN"
 
 cat > "$APP" <<EOF
